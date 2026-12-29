@@ -1,0 +1,12 @@
+{
+  "name": "savorkj-official-site",
+  "version": "1.0.0",
+  "description": "SAVOR KJ Global Export Official Website - Pure Konjac Rice & Natural Herbal Tea",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
