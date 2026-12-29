@@ -808,6 +808,54 @@ a {
   transform: scale(1.05);
 }
 
+/* 3-Column Jinyujian Park Showcase Gallery */
+.park-gallery {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.park-tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px 0 22px 0;
+  background: var(--bg-soft);
+  box-shadow: 0 12px 30px rgba(26, 53, 83, 0.08);
+}
+
+.park-tile img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+
+.park-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 32, 51, 0) 48%, rgba(16, 32, 51, 0.72) 100%);
+  pointer-events: none;
+}
+
+.park-tile figcaption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.park-tile:hover img {
+  transform: scale(1.06);
+}
+
 /* ===========================
    Product Series (.cpxl_box)
    =========================== */
@@ -1445,7 +1493,8 @@ a {
 
 @media (max-width: 920px) {
   .product-series-grid,
-  .adv-cards-grid {
+  .adv-cards-grid,
+  .park-gallery {
     grid-template-columns: 1fr;
   }
 
