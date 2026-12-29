@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SAVOR KJ | Pure Konjac Rice &amp; Natural Herbal Tea — Global Export Official Site</title>
   <meta name="description" content="SAVOR KJ is the global export brand of Shenzhen Yuyan Health Technology Co., Ltd. in strategic partnership with Sichuan Yanbian Jinyujian Biotechnology Co., Ltd. 50,000 m² smart factory, 40,700 Mu Tianfu Forest Granary konjac ecosystem, Halal &amp; FDA approved konjac rice and natural herbal tea." />
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
 </head>
 <body>
   <!-- Fixed Transparent-to-Dark Sticky Navigation -->
@@ -22,11 +22,14 @@
         </span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-mobile-actions">
+        <button type="button" class="lang-pill lang-pill-mobile" id="langToggleMobile" aria-label="Switch language">中</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
 
       <nav class="nav-links" id="navLinks">
         <a href="#top" class="active" data-i18n="navHome">Home</a>
@@ -187,7 +190,7 @@
           </div>
 
           <div class="origin-feature-photo">
-            <img src="./images/jinyujian-rd-center.jpg?v=hd" alt="Jinyujian Konjac R&amp;D Center Entrance" loading="lazy" />
+            <img src="./images/jinyujian-rd-building.jpg?v=hd" alt="Jinyujian Konjac R&amp;D Center — Empowering Agriculture with Technology" loading="lazy" />
           </div>
         </div>
 
@@ -201,8 +204,8 @@
             <figcaption>Tri-Industry Demonstration Park · Aerial View</figcaption>
           </figure>
           <figure class="park-tile">
-            <img src="./images/jinyujian-exhibition-hall.jpg?v=hd" alt="Jinyujian Konjac Culture and Exhibition Hall" loading="lazy" />
-            <figcaption>Konjac Culture &amp; Product Experience Hall</figcaption>
+            <img src="./images/jinyujian-science-banners.jpg?v=hd" alt="35 Years Konjac Research — 10,000+ Wild Germplasm Resources &amp; 8 New Cultivars" loading="lazy" />
+            <figcaption>35 Years R&amp;D · 10,000+ Wild Resources &amp; 8 Cultivars</figcaption>
           </figure>
         </div>
       </div>
@@ -394,8 +397,8 @@
             <div class="culture-row">
               <span class="row-num">04.</span>
               <div class="row-text">
-                <strong>Yunnan Agricultural University · Konjac Research Institute</strong>
-                <p>Deep agronomic collaboration in disease-resistant konjac breeding, rapid seed propagation, and raw material standardization across highland microclimates.</p>
+                <strong>35 Years of Konjac Breeding &amp; 10,000+ Wild Resources</strong>
+                <p>Deep agronomic collaboration with Yunnan Agricultural University Konjac Research Institute: 10,000+ global wild konjac germplasm resources collected, 8 proprietary new cultivars bred (including Bulbil Golden Konjac), with stable yields above 2 tons per Mu.</p>
               </div>
             </div>
             <div class="culture-row">
@@ -621,6 +624,13 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=4"></script>
+  <!-- Mobile Sticky Quick-Action Bar (visible <= 768px) -->
+  <div class="mobile-dock" role="navigation" aria-label="Quick contact actions">
+    <a href="tel:+8618929391751" class="dock-btn" data-i18n="dockCall">Call Us</a>
+    <a href="mailto:wangwentao99lu7@gmail.com" class="dock-btn" data-i18n="dockEmail">Email</a>
+    <a href="#inquiry" class="dock-btn dock-primary" data-i18n="dockInquiry">Inquiry</a>
+  </div>
+
+  <script src="./app.js?v=5"></script>
 </body>
 </html>

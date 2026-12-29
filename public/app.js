@@ -78,6 +78,9 @@
       inquiryTitle: "Direct Export Desk",
       inquiryDesc: "Request product samples, OEM/ODM specifications, or wholesale quotations. Our international trade & partnership team responds within 24 business hours.",
       submitBtn: "Submit Export Inquiry",
+      dockCall: "Call Us",
+      dockEmail: "Email",
+      dockInquiry: "Inquiry",
     },
     zh: {
       navHome: "首页",
@@ -131,29 +134,33 @@
       inquiryTitle: "外贸与达人合作直通车",
       inquiryDesc: "欢迎咨询产品寄样、OEM/ODM 贴牌规格或整柜批发报价，我们的国际贸易团队将在 24 个工作小时内回复。",
       submitBtn: "提交出口询盘",
+      dockCall: "电话咨询",
+      dockEmail: "发邮件",
+      dockInquiry: "在线询盘",
     },
   };
 
   let currentLang = "en";
-  const langToggle = document.getElementById("langToggle");
-  if (langToggle) {
-    langToggle.addEventListener("click", () => {
-      currentLang = currentLang === "en" ? "zh" : "en";
-      const dict = i18n[currentLang];
-      document.documentElement.lang = currentLang === "en" ? "en" : "zh-CN";
-      langToggle.textContent = currentLang === "en" ? "中" : "EN";
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
-      });
-      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-        const key = el.getAttribute("data-i18n-html");
-        if (dict[key]) el.innerHTML = dict[key];
-      });
+  const langButtons = [document.getElementById("langToggle"), document.getElementById("langToggleMobile")].filter(Boolean);
+  function toggleLanguage() {
+    currentLang = currentLang === "en" ? "zh" : "en";
+    const dict = i18n[currentLang];
+    document.documentElement.lang = currentLang === "en" ? "en" : "zh-CN";
+    langButtons.forEach((btn) => {
+      btn.textContent = currentLang === "en" ? "中" : "EN";
+    });
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      if (dict[key]) el.innerHTML = dict[key];
     });
   }
+  langButtons.forEach((btn) => btn.addEventListener("click", toggleLanguage));
 
-  /* 4. Full-bleed Hero Carousel */
+  /* 4. Full-bleed Hero Carousel + Mobile Touch Swipe */
   const slides = Array.from(document.querySelectorAll(".hero-slide"));
   const dots = Array.from(document.querySelectorAll(".slider-dot"));
   const prevBtn = document.getElementById("heroPrev");
@@ -193,6 +200,18 @@
     if (slider) {
       slider.addEventListener("mouseenter", stopAutoSlide);
       slider.addEventListener("mouseleave", startAutoSlide);
+      let touchStartX = 0;
+      slider.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      slider.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) {
+          goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+          startAutoSlide();
+        }
+      }, { passive: true });
     }
     startAutoSlide();
   }
