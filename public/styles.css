@@ -867,8 +867,8 @@ a {
 
 .product-series-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
 }
 
 .series-card {
@@ -1491,8 +1491,14 @@ a {
   }
 }
 
+@media (max-width: 1200px) {
+  .product-series-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
 @media (max-width: 920px) {
-  .product-series-grid,
   .adv-cards-grid,
   .park-gallery {
     grid-template-columns: 1fr;
@@ -1505,6 +1511,12 @@ a {
 
   .adv-indigo-card {
     min-height: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .product-series-grid {
+    grid-template-columns: 1fr;
   }
 }
 
