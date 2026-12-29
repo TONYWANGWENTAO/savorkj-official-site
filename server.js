@@ -78,6 +78,62 @@ function cleanText(value, maxLen) {
   return String(value || "").trim().slice(0, maxLen);
 }
 
+const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || "wangwentao99lu7@gmail.com";
+
+async function sendNotification(record) {
+  const summaryLines = [
+    `Ref: ${record.id}`,
+    `Name: ${record.name}`,
+    `Phone / WhatsApp / WeChat: ${record.phone}`,
+    `Email: ${record.email}`,
+    `Company: ${record.company || "-"}`,
+    `Country / Market: ${record.country || "-"}`,
+    `Partnership Type: ${record.type}`,
+    `Interested Product: ${record.product}`,
+    `Message: ${record.message || "-"}`,
+    `Time: ${record.ts}`,
+  ];
+
+  if (process.env.RESEND_API_KEY) {
+    try {
+      const resp = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: process.env.RESEND_FROM || "SAVOR KJ Inquiries <onboarding@resend.dev>",
+          to: [NOTIFY_EMAIL],
+          reply_to: record.email,
+          subject: `[SAVOR KJ Inquiry] ${record.name} - ${record.product}`,
+          text: summaryLines.join("\n"),
+        }),
+      });
+      if (!resp.ok) {
+        console.error("[INQUIRY_EMAIL_ERROR]", resp.status, await resp.text());
+      }
+    } catch (err) {
+      console.error("[INQUIRY_EMAIL_ERROR]", err && err.message ? err.message : err);
+    }
+  }
+
+  if (process.env.NOTIFY_WEBHOOK_URL) {
+    try {
+      await fetch(process.env.NOTIFY_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          msg_type: "text",
+          content: { text: `[SAVOR KJ 新留言]\n${summaryLines.join("\n")}` },
+        }),
+      });
+    } catch (err) {
+      console.error("[INQUIRY_WEBHOOK_ERROR]", err && err.message ? err.message : err);
+    }
+  }
+}
+
 const server = http.createServer((req, res) => {
   if (req.method === "GET" && req.url === "/api/health") {
     return sendJson(res, 200, {
@@ -108,6 +164,7 @@ const server = http.createServer((req, res) => {
       }
 
       const name = cleanText(body.name, 200);
+      const phone = cleanText(body.phone, 80);
       const email = cleanText(body.email, 320);
       const company = cleanText(body.company, 200);
       const country = cleanText(body.country, 100);
@@ -115,14 +172,15 @@ const server = http.createServer((req, res) => {
       const product = cleanText(body.product || "All Products", 200);
       const message = cleanText(body.message, 5000);
 
-      if (!name || !email) {
-        return sendJson(res, 400, { ok: false, error: "Name and email are required." });
+      if (!name || !email || !phone) {
+        return sendJson(res, 400, { ok: false, error: "Name, email, and phone/WhatsApp/WeChat are required." });
       }
 
       const record = {
         id: "INQ-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(),
         ts: new Date().toISOString(),
         name,
+        phone,
         email,
         company,
         country,
@@ -136,6 +194,7 @@ const server = http.createServer((req, res) => {
           ...record,
           createdAt: FieldValue.serverTimestamp(),
         });
+        sendNotification(record).catch(() => {});
         return sendJson(res, 200, { ok: true, id: record.id });
       } catch (err) {
         console.error("[INQUIRY_FIRESTORE_ERROR]", err && err.message ? err.message : err);

@@ -2061,3 +2061,184 @@ a {
     color: #ffffff;
   }
 }
+
+/* ===========================
+   Dedicated University & Academic Collaboration Section
+   =========================== */
+.section-universities {
+  background: linear-gradient(180deg, #f6f8fb 0%, #ffffff 100%);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.uni-header {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 36px;
+  align-items: end;
+  margin-bottom: 38px;
+}
+
+.uni-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent-blue);
+  margin-bottom: 8px;
+}
+
+.uni-header .sec-head {
+  margin-bottom: 12px;
+}
+
+.uni-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.uni-stat {
+  background: #ffffff;
+  border: 1px solid rgba(26, 53, 83, 0.08);
+  border-radius: 14px;
+  padding: 18px 14px;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(26, 53, 83, 0.04);
+}
+
+.uni-stat strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--royal-blue);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.uni-stat span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.uni-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.uni-card {
+  background: #ffffff;
+  border: 1px solid rgba(26, 53, 83, 0.08);
+  border-radius: 16px;
+  padding: 26px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 26px rgba(26, 53, 83, 0.045);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.uni-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(54, 86, 161, 0.28);
+  box-shadow: 0 16px 36px rgba(26, 53, 83, 0.09);
+}
+
+.uni-card-alliance {
+  background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+  border-color: rgba(54, 86, 161, 0.16);
+}
+
+.uni-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.uni-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(54, 86, 161, 0.09);
+  color: var(--royal-blue);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.uni-pill {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #f2f5fa;
+  color: var(--accent-blue);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.uni-card h3 {
+  margin: 0 0 4px;
+  font-size: 1.14rem;
+  font-weight: 700;
+  color: var(--ink-black);
+}
+
+.uni-sub {
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eef1f6;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+
+.uni-copy {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.68;
+}
+
+@media (max-width: 1024px) {
+  .uni-header {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .uni-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .uni-summary-stats {
+    gap: 10px;
+  }
+
+  .uni-stat {
+    padding: 14px 10px;
+  }
+
+  .uni-stat strong {
+    font-size: 1.2rem;
+  }
+
+  .uni-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .uni-card {
+    padding: 20px 18px;
+  }
+}
+
