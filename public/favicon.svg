@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22964c"/>
+      <stop offset="100%" stop-color="#145c2d"/>
+    </linearGradient>
+  </defs>
+  <!-- Signature SAVOR KJ Leaf Emblem -->
+  <path d="M28 6 H56 V36 C56 49.255 45.255 58 32 58 H8 V28 C8 15.85 16.85 6 28 6 Z" fill="url(#leafGrad)"/>
+  <!-- Subtle Leaf Vein / S Accent -->
+  <path d="M20 44 C26 35 34 27 44 20" stroke="#ffffff" stroke-opacity="0.32" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- Crisp Monogram -->
+  <text x="30" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="24" fill="#ffffff" letter-spacing="-0.5">SK</text>
+  <!-- Signature Warm Orange Accent Dot -->
+  <circle cx="51" cy="13" r="10" fill="#ef541d" stroke="#ffffff" stroke-width="3"/>
+</svg>
