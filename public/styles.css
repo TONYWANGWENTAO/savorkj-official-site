@@ -1084,13 +1084,47 @@ a {
 .dom-card {
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 20px;
-  transition: background 0.25s ease, transform 0.25s ease;
+  border-radius: 16px 0 16px 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 
 .dom-card:hover {
   background: rgba(255, 255, 255, 0.12);
-  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+.dom-media {
+  position: relative;
+  overflow: hidden;
+  background: #132840;
+}
+
+.dom-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.dom-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26, 53, 83, 0) 58%, rgba(26, 53, 83, 0.52) 100%);
+  pointer-events: none;
+}
+
+.dom-card:hover .dom-media img {
+  transform: scale(1.06);
+}
+
+.dom-body {
+  padding: 18px 20px 20px;
+  flex: 1;
 }
 
 .dom-tag {
