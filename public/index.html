@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SAVOR KJ | Pure Konjac Rice &amp; Natural Herbal Tea — Global Export Official Site</title>
   <meta name="description" content="SAVOR KJ is the global export brand of Yuyan Health &amp; Jinyujian Biotech. Vertically integrated 2,000+ Mu konjac farms, Halal &amp; FDA Approved Black Konjac Rice, Shirataki Dried Rice, and 100% Natural Paragis Herbal Tea." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -32,14 +29,14 @@
       </button>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#top" class="active">Home</a>
-        <a href="#about">About Us</a>
-        <a href="#origin">Konjac Origin</a>
-        <a href="#products">Products</a>
-        <a href="#science">R&amp;D &amp; Quality</a>
-        <a href="#advantages">Advantages</a>
-        <a href="#inquiry">Export Inquiry</a>
-        <a href="#inquiry" class="lang-pill" title="Global Export Desk">EN</a>
+        <a href="#top" class="active" data-i18n="navHome">Home</a>
+        <a href="#about" data-i18n="navAbout">About Us</a>
+        <a href="#origin" data-i18n="navOrigin">Konjac Origin</a>
+        <a href="#products" data-i18n="navProducts">Products</a>
+        <a href="#science" data-i18n="navScience">R&amp;D &amp; Quality</a>
+        <a href="#advantages" data-i18n="navAdvantages">Advantages</a>
+        <a href="#inquiry" data-i18n="navInquiry">Export Inquiry</a>
+        <button type="button" class="lang-pill" id="langToggle" aria-label="Switch language">中</button>
       </nav>
     </div>
   </header>
@@ -49,14 +46,14 @@
     <section class="hero-slider" id="heroSlider" aria-label="Featured Highlights">
       <div class="hero-slides">
         <div class="hero-slide is-active" style="background-image: url('./images/konjac-plantation.jpg');"></div>
-        <div class="hero-slide" style="background-image: url('./images/hero-banner.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('./images/biotech-campus.jpg');"></div>
       </div>
       <div class="hero-scrim"></div>
 
       <div class="hero-overlay">
         <div class="hero-copy">
-          <h1>Everyday Rice,<br />Reimagined with Pure Konjac</h1>
-          <p class="hero-sub">
+          <h1 data-i18n-html="heroTitle">Everyday Rice,<br />Reimagined with Pure Konjac</h1>
+          <p class="hero-sub" data-i18n="heroSub">
             2,000+ Mu Proprietary Highland Farms · Halal &amp; FDA Approved · 0 Fat · 0 Sugar · Ready in 8–10 Mins
           </p>
 
@@ -68,8 +65,9 @@
               placeholder="Search products: Black Konjac Rice, Shirataki, Paragis Tea..."
               aria-label="Search SAVOR KJ products"
             />
-            <button type="submit" class="search-btn">Explore</button>
+            <button type="submit" class="search-btn" data-i18n="heroSearchBtn">Explore</button>
           </form>
+          <p class="search-feedback" id="searchFeedback" role="status" aria-live="polite"></p>
 
           <div class="hero-trust-row">
             <span>HALAL Certified</span>
@@ -97,16 +95,16 @@
       <div class="split-panel">
         <div class="split-content">
           <div class="split-heading">
-            <h2>About SAVOR KJ</h2>
+            <h2 data-i18n="aboutTitle">About SAVOR KJ</h2>
             <span class="tri-mark" aria-hidden="true"></span>
           </div>
-          <p>
+          <p data-i18n-html="aboutCopy">
             SAVOR KJ is the global export brand backed by <strong>Shenzhen Yuyan Health Technology Co., Ltd.</strong> and
             <strong>Sichuan Yanbian Jinyujian Biotechnology Co., Ltd.</strong> From seed breeding across 2,000+ Mu highland
             plantations to our Panzhihua KGM processing center and joint university labs, we deliver clean-label,
             room-temperature stable konjac staples and pure herbal teas to Southeast Asia, Africa, and global partners.
           </p>
-          <a href="#origin" class="btn-pill-outline">Learn More</a>
+          <a href="#origin" class="btn-pill-outline" data-i18n="learnMore">Learn More</a>
 
           <div class="leaf-thumbs">
             <a href="#products" class="leaf-thumb">
@@ -136,7 +134,7 @@
         <div class="origin-grid">
           <div class="origin-narrative">
             <div class="sec-head">
-              <h2>Pure Konjac Origin</h2>
+              <h2 data-i18n="originTitle">Pure Konjac Origin</h2>
             </div>
             <p class="indent-copy">
               True konjac quality begins in the soil. We own and operate over 2,000 Mu of dedicated highland konjac
@@ -203,22 +201,22 @@
       <div class="page-wrap">
         <div class="sec-head sec-head-row">
           <div>
-            <h2>Flagship Product Series</h2>
+            <h2 data-i18n="productsTitle">Flagship Product Series</h2>
             <p class="sec-desc">
               Clean-label, calorie-conscious everyday staples crafted for retail packs (1kg–5kg), modern supermarkets, and B2B wholesale export.
             </p>
           </div>
-          <a href="#inquiry" class="btn-royal btn-sm">Request Export Catalog</a>
+          <a href="#inquiry" class="btn-royal btn-sm" data-i18n="requestCatalog">Request Export Catalog</a>
         </div>
 
         <div class="product-series-grid" id="productGrid">
           <!-- Product 1 -->
-          <article class="series-card" data-keywords="black konjac dried rice hero bestseller 19 kcal fiber halal fda">
+          <article class="series-card" data-keywords="black konjac dried rice hero bestseller 19 kcal fiber halal fda 黑魔芋米 魔芋米">
             <div class="series-media">
               <img src="./images/black-konjac-rice.jpg" alt="SAVOR KJ Black Konjac Dried Rice 1kg" loading="lazy" />
-              <span class="series-tag">Hero Bestseller</span>
             </div>
             <div class="series-body">
+              <span class="series-badge">Hero Bestseller</span>
               <h3>Black Konjac Dried Rice</h3>
               <p class="series-meta">1kg – 5kg Resealable Pack · Halal &amp; FDA Approved</p>
               <p class="series-copy">
@@ -231,18 +229,18 @@
               </ul>
               <div class="series-foot">
                 <span class="store-caption">Official PH Stores: MrKonjac (Shopee) · Healthy Konjac PH (TikTok)</span>
-                <button class="btn-royal btn-full inquire-btn" data-product="Black Konjac Dried Rice (1kg-5kg)">Request Wholesale / Sample</button>
+                <button type="button" class="btn-royal btn-full inquire-btn" data-product="Black Konjac Dried Rice (1kg-5kg)" data-i18n="requestSample">Request Wholesale / Sample</button>
               </div>
             </div>
           </article>
 
           <!-- Product 2 -->
-          <article class="series-card" data-keywords="shirataki dried konjac rice white jasmine 3 kcal ultra low calorie halal fda">
+          <article class="series-card" data-keywords="shirataki dried konjac rice white jasmine 3 kcal ultra low calorie halal fda 白魔芋米 魔芋米">
             <div class="series-media">
               <img src="./images/shirataki-rice.jpg" alt="SAVOR KJ Shirataki Dried Konjac Rice 1kg" loading="lazy" />
-              <span class="series-tag">Ultra Low Calorie</span>
             </div>
             <div class="series-body">
+              <span class="series-badge">Ultra Low Calorie</span>
               <h3>Shirataki Dried Konjac Rice</h3>
               <p class="series-meta">1kg – 5kg Resealable Pack · Halal &amp; FDA Approved</p>
               <p class="series-copy">
@@ -255,18 +253,18 @@
               </ul>
               <div class="series-foot">
                 <span class="store-caption">Official PH Stores: MrKonjac (Shopee) · Healthy Konjac PH (TikTok)</span>
-                <button class="btn-royal btn-full inquire-btn" data-product="Shirataki Dried Konjac Rice (1kg-5kg)">Request Wholesale / Sample</button>
+                <button type="button" class="btn-royal btn-full inquire-btn" data-product="Shirataki Dried Konjac Rice (1kg-5kg)" data-i18n="requestSample">Request Wholesale / Sample</button>
               </div>
             </div>
           </article>
 
           <!-- Product 3 -->
-          <article class="series-card" data-keywords="paragis traditional herbal tea eleusine indica botanical caffeine free 40g">
+          <article class="series-card" data-keywords="paragis traditional herbal tea eleusine indica botanical caffeine free 40g 草本茶 茶">
             <div class="series-media">
               <img src="./images/paragis-tea.jpg" alt="SAVOR KJ 100% Natural Paragis Herbal Tea 40g" loading="lazy" />
-              <span class="series-tag">100% Pure Botanical</span>
             </div>
             <div class="series-body">
+              <span class="series-badge">100% Pure Botanical</span>
               <h3>Paragis Traditional Herbal Tea</h3>
               <p class="series-meta">Net Wt. 40g (2g × 20 Filter Bags) · Caffeine-Free</p>
               <p class="series-copy">
@@ -279,7 +277,7 @@
               </ul>
               <div class="series-foot">
                 <span class="store-caption">Adults only. Not for children, pregnant or nursing women.</span>
-                <button class="btn-royal btn-full inquire-btn" data-product="Paragis Traditional Herbal Tea (40g)">Request Wholesale / Sample</button>
+                <button type="button" class="btn-royal btn-full inquire-btn" data-product="Paragis Traditional Herbal Tea (40g)" data-i18n="requestSample">Request Wholesale / Sample</button>
               </div>
             </div>
           </article>
@@ -287,13 +285,13 @@
       </div>
     </section>
 
-    <!-- Academic R&D & Quality Pillars (yizkonjac numbered rows style) -->
+    <!-- Academic R&D & Quality Pillars -->
     <section class="editorial-section section-science" id="science" data-watermark="SCIENCE">
       <div class="page-wrap">
         <div class="culture-grid">
           <div class="culture-left">
             <div class="sec-head">
-              <h2>R&amp;D &amp; Quality</h2>
+              <h2 data-i18n="scienceTitle">R&amp;D &amp; Quality</h2>
             </div>
             <p class="sec-desc">
               Engineered alongside China's top food science universities for authentic grain texture, high dietary fiber retention (KGM), and strict international export compliance.
@@ -359,13 +357,13 @@
       </div>
     </section>
 
-    <!-- Corporate Advantages & Global Partners (yizkonjac indigo leaf cards over plantation photo) -->
+    <!-- Corporate Advantages & Global Partners -->
     <section class="editorial-section section-advantages" id="advantages" data-watermark="ADVANTAGE">
       <div class="page-wrap">
         <div class="adv-layout">
           <div class="adv-left">
             <div class="sec-head">
-              <h2>Core Advantages</h2>
+              <h2 data-i18n="advantagesTitle">Core Advantages</h2>
             </div>
             <div class="adv-credentials">
               <div class="cred-group">
@@ -435,7 +433,7 @@
         <div class="inquiry-layout">
           <div class="inquiry-info">
             <div class="sec-head">
-              <h2>Direct Export Desk</h2>
+              <h2 data-i18n="inquiryTitle">Direct Export Desk</h2>
             </div>
             <p class="sec-desc">
               Request product samples, OEM/ODM specifications, or wholesale quotations. Our international trade &amp; partnership team responds within 24 business hours.
@@ -505,7 +503,7 @@
               Message / Quantity / Delivery Details
               <textarea name="message" rows="4" placeholder="Share your inquiry, target pack sizes, or sample shipping details..."></textarea>
             </label>
-            <button type="submit" class="btn-royal btn-full" id="submitBtn">Submit Export Inquiry</button>
+            <button type="submit" class="btn-royal btn-full" id="submitBtn" data-i18n="submitBtn">Submit Export Inquiry</button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>

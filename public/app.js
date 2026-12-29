@@ -1,13 +1,9 @@
 (function () {
-  /* 1. Sticky transparent-to-dark header (yizkonjac.com behavior) */
+  /* 1. Sticky transparent-to-dark header */
   const header = document.getElementById("siteHeader");
   const onScroll = () => {
     if (!header) return;
-    if (window.scrollY > 40) {
-      header.classList.add("is-scrolled");
-    } else {
-      header.classList.remove("is-scrolled");
-    }
+    header.classList.toggle("is-scrolled", window.scrollY > 40);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -28,7 +24,76 @@
     });
   }
 
-  /* 3. Full-bleed Hero Carousel */
+  /* 3. EN / 中文 Language Toggle */
+  const i18n = {
+    en: {
+      navHome: "Home",
+      navAbout: "About Us",
+      navOrigin: "Konjac Origin",
+      navProducts: "Products",
+      navScience: "R&D & Quality",
+      navAdvantages: "Advantages",
+      navInquiry: "Export Inquiry",
+      heroTitle: "Everyday Rice,<br />Reimagined with Pure Konjac",
+      heroSub: "2,000+ Mu Proprietary Highland Farms · Halal & FDA Approved · 0 Fat · 0 Sugar · Ready in 8–10 Mins",
+      heroSearchBtn: "Explore",
+      aboutTitle: "About SAVOR KJ",
+      aboutCopy: "SAVOR KJ is the global export brand backed by <strong>Shenzhen Yuyan Health Technology Co., Ltd.</strong> and <strong>Sichuan Yanbian Jinyujian Biotechnology Co., Ltd.</strong> From seed breeding across 2,000+ Mu highland plantations to our Panzhihua KGM processing center and joint university labs, we deliver clean-label, room-temperature stable konjac staples and pure herbal teas to Southeast Asia, Africa, and global partners.",
+      learnMore: "Learn More",
+      originTitle: "Pure Konjac Origin",
+      productsTitle: "Flagship Product Series",
+      requestCatalog: "Request Export Catalog",
+      requestSample: "Request Wholesale / Sample",
+      scienceTitle: "R&D & Quality",
+      advantagesTitle: "Core Advantages",
+      inquiryTitle: "Direct Export Desk",
+      submitBtn: "Submit Export Inquiry",
+    },
+    zh: {
+      navHome: "首页",
+      navAbout: "关于我们",
+      navOrigin: "魔芋产区",
+      navProducts: "产品系列",
+      navScience: "研发与品控",
+      navAdvantages: "核心优势",
+      navInquiry: "外贸询盘",
+      heroTitle: "纯净魔芋，<br />重塑全球日常健康主食",
+      heroSub: "2,000+ 亩自有高原种植基地 · Halal 与 FDA 认证 · 0 脂肪 · 0 蔗糖 · 沸水 8–10 分钟即食",
+      heroSearchBtn: "搜索产品",
+      aboutTitle: "关于 SAVOR KJ",
+      aboutCopy: "SAVOR KJ 是由<strong>深圳语颜健康科技有限公司</strong>与<strong>四川盐边金芋健生物科技有限公司</strong>联合打造的全球出口品牌。从 2,000+ 亩自有高原种源基地，到攀枝花魔芋葡甘聚糖（KGM）精深加工中心及高校联合实验室，我们为东南亚、非洲及全球合作伙伴提供常温稳定、清洁标签的魔芋米与天然草本茶。",
+      learnMore: "了解更多",
+      originTitle: "纯净魔芋产区",
+      productsTitle: "核心出口产品系列",
+      requestCatalog: "索取出口目录",
+      requestSample: "申请批发报价 / 寄样",
+      scienceTitle: "学术研发与质量体系",
+      advantagesTitle: "企业核心优势",
+      inquiryTitle: "外贸与达人合作直通车",
+      submitBtn: "提交出口询盘",
+    },
+  };
+
+  let currentLang = "en";
+  const langToggle = document.getElementById("langToggle");
+  if (langToggle) {
+    langToggle.addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "zh" : "en";
+      const dict = i18n[currentLang];
+      document.documentElement.lang = currentLang === "en" ? "en" : "zh-CN";
+      langToggle.textContent = currentLang === "en" ? "中" : "EN";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+    });
+  }
+
+  /* 4. Full-bleed Hero Carousel */
   const slides = Array.from(document.querySelectorAll(".hero-slide"));
   const dots = Array.from(document.querySelectorAll(".slider-dot"));
   const prevBtn = document.getElementById("heroPrev");
@@ -72,41 +137,63 @@
     startAutoSlide();
   }
 
-  /* 4. Hero Search Bar -> highlight matching products & scroll smoothly */
+  /* 5. Hero Search Bar -> highlight matching products + clear feedback */
   const heroSearchForm = document.getElementById("heroSearchForm");
   const heroSearchInput = document.getElementById("heroSearchInput");
+  const searchFeedback = document.getElementById("searchFeedback");
   const productCards = Array.from(document.querySelectorAll(".series-card"));
 
   if (heroSearchForm && heroSearchInput) {
     heroSearchForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const q = heroSearchInput.value.trim().toLowerCase();
+      const raw = heroSearchInput.value.trim();
+      const q = raw.toLowerCase();
       let firstMatch = null;
+      let matchCount = 0;
+
       productCards.forEach((card) => {
         const keywords = (card.getAttribute("data-keywords") || "").toLowerCase();
         const match = q && keywords.includes(q);
         card.classList.toggle("is-highlighted", Boolean(match));
-        if (match && !firstMatch) firstMatch = card;
+        if (match) {
+          matchCount += 1;
+          if (!firstMatch) firstMatch = card;
+        }
       });
+
+      if (searchFeedback) {
+        if (!q) {
+          searchFeedback.textContent = "";
+        } else if (matchCount > 0) {
+          searchFeedback.textContent = `Found ${matchCount} matching product${matchCount > 1 ? "s" : ""} for "${raw}".`;
+        } else {
+          searchFeedback.textContent = `No exact match for "${raw}". Showing all flagship products below.`;
+        }
+      }
+
       const target = firstMatch || document.getElementById("products");
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 
-  /* 5. Product card "Request Wholesale / Sample" CTA -> prefill inquiry */
+  /* 6. Product card "Request Wholesale / Sample" CTA -> prefill inquiry dropdown */
   const productSelect = document.getElementById("productSelect");
   document.querySelectorAll(".inquire-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const product = btn.getAttribute("data-product");
       if (productSelect && product) {
-        productSelect.value = product;
+        const opt = Array.from(productSelect.options).find((o) => o.value === product);
+        if (opt) {
+          productSelect.value = opt.value;
+          productSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
       }
       const target = document.getElementById("inquiry");
       if (target) target.scrollIntoView({ behavior: "smooth" });
     });
   });
 
-  /* 6. Export Inquiry Form -> POST /api/inquiries (Firestore savorkj-db) */
+  /* 7. Export Inquiry Form -> POST /api/inquiries (Firestore savorkj-db) */
   const form = document.getElementById("inquiryForm");
   const statusEl = document.getElementById("formStatus");
   const submitBtn = document.getElementById("submitBtn");
