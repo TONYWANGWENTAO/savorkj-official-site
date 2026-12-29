@@ -1032,14 +1032,14 @@ a {
   color: #ffffff;
 }
 
-/* Domestic Retail & Foodservice Konjac Showcase */
+/* Domestic Retail & Foodservice Konjac Showcase (Soft Light Editorial Style) */
 .domestic-showcase {
-  margin-top: 44px;
-  background: var(--navy-split);
-  color: #ffffff;
-  padding: 36px;
-  border-radius: 24px 0 24px 0;
-  border-left: 5px solid var(--brand-orange);
+  margin-top: 52px;
+  background: #f4f6f9;
+  color: var(--ink-dark);
+  padding: 40px 36px;
+  border-radius: 20px;
+  border: 1px solid #e6ebf2;
 }
 
 .domestic-head {
@@ -1048,7 +1048,7 @@ a {
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  margin-bottom: 26px;
+  margin-bottom: 28px;
 }
 
 .domestic-eyebrow {
@@ -1056,68 +1056,80 @@ a {
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #ffd166;
+  color: var(--accent-blue);
   margin-bottom: 6px;
 }
 
 .domestic-head h3 {
   margin: 0 0 8px;
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
   font-weight: 700;
-  color: #ffffff;
+  color: var(--ink-black);
 }
 
 .domestic-head p {
   margin: 0;
   max-width: 720px;
-  font-size: 0.92rem;
-  color: rgba(255, 255, 255, 0.82);
-  line-height: 1.65;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+.domestic-head .btn-pill-outline {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  background: #ffffff;
+}
+
+.domestic-head .btn-pill-outline:hover {
+  background: var(--royal-blue);
+  border-color: var(--royal-blue);
+  color: #ffffff;
 }
 
 .domestic-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 22px;
 }
 
 .dom-card {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px 0 16px 0;
+  background: #ffffff;
+  border: 1px solid rgba(26, 53, 83, 0.08);
+  border-radius: 16px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 8px 24px rgba(26, 53, 83, 0.05);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
 }
 
 .dom-card:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(54, 86, 161, 0.28);
+  box-shadow: 0 16px 36px rgba(26, 53, 83, 0.1);
   transform: translateY(-3px);
 }
 
 .dom-media {
   position: relative;
   overflow: hidden;
-  background: #f7f8fa;
-  padding: 10px;
+  background: #f8f9fb;
 }
 
 .dom-media img {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  border-radius: 10px;
-  transition: transform 0.55s ease;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
 }
 
 .dom-card:hover .dom-media img {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 .dom-body {
-  padding: 18px 20px 20px;
+  padding: 20px 22px 22px;
   flex: 1;
 }
 
@@ -1126,23 +1138,23 @@ a {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #93c5fd;
+  color: var(--accent-blue);
   text-transform: uppercase;
   margin-bottom: 6px;
 }
 
 .dom-card h4 {
   margin: 0 0 8px;
-  font-size: 1.04rem;
+  font-size: 1.06rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--ink-black);
 }
 
 .dom-card p {
   margin: 0;
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.82);
-  line-height: 1.6;
+  color: var(--ink-muted);
+  line-height: 1.65;
 }
 
 @media (max-width: 1024px) {
