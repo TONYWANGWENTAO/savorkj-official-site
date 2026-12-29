@@ -2159,19 +2159,77 @@ a {
   margin-bottom: 16px;
 }
 
-.uni-crest {
+.uni-logo-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid rgba(26, 53, 83, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(26, 53, 83, 0.04);
+}
+
+.uni-strip-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.uni-strip-item img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.uni-strip-item:hover img {
+  transform: scale(1.07);
+}
+
+.uni-strip-item span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  line-height: 1.3;
+}
+
+.uni-logo-box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: rgba(54, 86, 161, 0.09);
-  color: var(--royal-blue);
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  width: 60px;
+  height: 60px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(26, 53, 83, 0.1);
+  box-shadow: 0 4px 14px rgba(26, 53, 83, 0.06);
   flex-shrink: 0;
+}
+
+.uni-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.uni-logo-shield {
+  background: rgba(54, 86, 161, 0.08);
+  border-color: rgba(54, 86, 161, 0.16);
+  color: var(--royal-blue);
+}
+
+.uni-logo-shield svg {
+  width: 30px;
+  height: 30px;
 }
 
 .uni-pill {
@@ -2214,6 +2272,10 @@ a {
     gap: 22px;
   }
 
+  .uni-logo-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .uni-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2232,6 +2294,17 @@ a {
     font-size: 1.2rem;
   }
 
+  .uni-logo-strip {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 14px 12px;
+    gap: 10px;
+  }
+
+  .uni-strip-item img {
+    width: 44px;
+    height: 44px;
+  }
+
   .uni-grid {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -2239,6 +2312,11 @@ a {
 
   .uni-card {
     padding: 20px 18px;
+  }
+
+  .uni-logo-box {
+    width: 52px;
+    height: 52px;
   }
 }
 
