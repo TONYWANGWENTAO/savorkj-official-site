@@ -1,15 +1,99 @@
 (function () {
+  /* 1. Sticky transparent-to-dark header (yizkonjac.com behavior) */
+  const header = document.getElementById("siteHeader");
+  const onScroll = () => {
+    if (!header) return;
+    if (window.scrollY > 40) {
+      header.classList.add("is-scrolled");
+    } else {
+      header.classList.remove("is-scrolled");
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* 2. Mobile navigation toggle */
   const navToggle = document.getElementById("navToggle");
   const navLinks = document.getElementById("navLinks");
   if (navToggle && navLinks) {
     navToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
     });
     navLinks.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => navLinks.classList.remove("open"));
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
     });
   }
 
+  /* 3. Full-bleed Hero Carousel */
+  const slides = Array.from(document.querySelectorAll(".hero-slide"));
+  const dots = Array.from(document.querySelectorAll(".slider-dot"));
+  const prevBtn = document.getElementById("heroPrev");
+  const nextBtn = document.getElementById("heroNext");
+  const slider = document.getElementById("heroSlider");
+  let currentSlide = 0;
+  let slideTimer = null;
+
+  function goToSlide(index) {
+    if (!slides.length) return;
+    currentSlide = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("is-active", i === currentSlide));
+    dots.forEach((d, i) => d.classList.toggle("is-active", i === currentSlide));
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+    slideTimer = setInterval(() => goToSlide(currentSlide + 1), 6000);
+  }
+
+  function stopAutoSlide() {
+    if (slideTimer) {
+      clearInterval(slideTimer);
+      slideTimer = null;
+    }
+  }
+
+  if (slides.length > 1) {
+    if (prevBtn) prevBtn.addEventListener("click", () => { goToSlide(currentSlide - 1); startAutoSlide(); });
+    if (nextBtn) nextBtn.addEventListener("click", () => { goToSlide(currentSlide + 1); startAutoSlide(); });
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        goToSlide(Number(dot.dataset.slide || 0));
+        startAutoSlide();
+      });
+    });
+    if (slider) {
+      slider.addEventListener("mouseenter", stopAutoSlide);
+      slider.addEventListener("mouseleave", startAutoSlide);
+    }
+    startAutoSlide();
+  }
+
+  /* 4. Hero Search Bar -> highlight matching products & scroll smoothly */
+  const heroSearchForm = document.getElementById("heroSearchForm");
+  const heroSearchInput = document.getElementById("heroSearchInput");
+  const productCards = Array.from(document.querySelectorAll(".series-card"));
+
+  if (heroSearchForm && heroSearchInput) {
+    heroSearchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = heroSearchInput.value.trim().toLowerCase();
+      let firstMatch = null;
+      productCards.forEach((card) => {
+        const keywords = (card.getAttribute("data-keywords") || "").toLowerCase();
+        const match = q && keywords.includes(q);
+        card.classList.toggle("is-highlighted", Boolean(match));
+        if (match && !firstMatch) firstMatch = card;
+      });
+      const target = firstMatch || document.getElementById("products");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  /* 5. Product card "Request Wholesale / Sample" CTA -> prefill inquiry */
   const productSelect = document.getElementById("productSelect");
   document.querySelectorAll(".inquire-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -22,6 +106,7 @@
     });
   });
 
+  /* 6. Export Inquiry Form -> POST /api/inquiries (Firestore savorkj-db) */
   const form = document.getElementById("inquiryForm");
   const statusEl = document.getElementById("formStatus");
   const submitBtn = document.getElementById("submitBtn");

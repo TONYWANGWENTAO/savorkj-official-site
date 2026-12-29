@@ -5,360 +5,556 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SAVOR KJ | Pure Konjac Rice &amp; Natural Herbal Tea — Global Export Official Site</title>
   <meta name="description" content="SAVOR KJ is the global export brand of Yuyan Health &amp; Jinyujian Biotech. Vertically integrated 2,000+ Mu konjac farms, Halal &amp; FDA Approved Black Konjac Rice, Shirataki Dried Rice, and 100% Natural Paragis Herbal Tea." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a href="#top" class="brand">
-        <span class="brand-mark">SK</span>
+  <!-- Fixed Transparent-to-Dark Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="SAVOR KJ Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <span class="emblem-leaf"></span>
+          <span class="emblem-dot"></span>
+        </span>
         <span class="brand-text">
           <strong>SAVOR KJ</strong>
           <small>PURE KONJAC · GLOBAL</small>
         </span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">Menu</button>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
       <nav class="nav-links" id="navLinks">
+        <a href="#top" class="active">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#origin">Konjac Origin</a>
         <a href="#products">Products</a>
-        <a href="#origin">Farm to Table</a>
         <a href="#science">R&amp;D &amp; Quality</a>
-        <a href="#markets">Global Partners</a>
-        <a href="#inquiry" class="btn btn-sm btn-gold">Wholesale &amp; KOC Inquiry</a>
+        <a href="#advantages">Advantages</a>
+        <a href="#inquiry">Export Inquiry</a>
+        <a href="#inquiry" class="lang-pill" title="Global Export Desk">EN</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
+    <!-- Full-Bleed Hero Banner Carousel -->
+    <section class="hero-slider" id="heroSlider" aria-label="Featured Highlights">
+      <div class="hero-slides">
+        <div class="hero-slide is-active" style="background-image: url('./images/konjac-plantation.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('./images/hero-banner.jpg');"></div>
+      </div>
+      <div class="hero-scrim"></div>
+
+      <div class="hero-overlay">
         <div class="hero-copy">
-          <div class="eyebrow">Vertically Integrated Konjac Innovator · Southeast Asia &amp; Global Export</div>
-          <h1>Everyday Rice, <span>Reimagined</span> with Pure Konjac.</h1>
-          <p class="hero-lead">
-            From our 2,000+ Mu proprietary konjac plantations and joint nutrition research laboratory to your table.
-            SAVOR KJ crafts low-calorie, high-fiber, no-cook dried konjac rice and pure traditional herbal tea for modern everyday wellness.
+          <h1>Everyday Rice,<br />Reimagined with Pure Konjac</h1>
+          <p class="hero-sub">
+            2,000+ Mu Proprietary Highland Farms · Halal &amp; FDA Approved · 0 Fat · 0 Sugar · Ready in 8–10 Mins
           </p>
-          <div class="trust-pills">
+
+          <form class="hero-search" id="heroSearchForm" role="search">
+            <input
+              type="text"
+              id="heroSearchInput"
+              class="search-input"
+              placeholder="Search products: Black Konjac Rice, Shirataki, Paragis Tea..."
+              aria-label="Search SAVOR KJ products"
+            />
+            <button type="submit" class="search-btn">Explore</button>
+          </form>
+
+          <div class="hero-trust-row">
             <span>HALAL Certified</span>
             <span>FDA Approved</span>
-            <span>0 Fat · 0 Sugar</span>
-            <span>Ready in 8–10 Mins</span>
-          </div>
-          <div class="hero-actions">
-            <a href="#products" class="btn btn-primary">Explore Flagship Products</a>
-            <a href="#inquiry" class="btn btn-outline">Request Samples / Distribution</a>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hero-image-frame">
-            <img src="./images/hero-banner.jpg" alt="SAVOR KJ Black Konjac Rice cooked bowl and packaging" />
-            <div class="stat-floating stat-top">
-              <strong>3 kcal</strong>
-              <span>Shirataki Rice / 100g cooked</span>
-            </div>
-            <div class="stat-floating stat-bottom">
-              <strong>2,000+ Mu</strong>
-              <span>Own Konjac Cultivation Bases</span>
-            </div>
+            <span>3 kcal / 100g Cooked</span>
+            <span>OEM / ODM Export</span>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Key Metrics Strip -->
-    <section class="metrics-strip">
-      <div class="container metrics-grid">
-        <div class="metric-item">
-          <strong>100%</strong>
-          <span>Full-Chain Integration (Breeding to Export)</span>
-        </div>
-        <div class="metric-item">
-          <strong>3+ Universities</strong>
-          <span>Joint R&amp;D Led by Jiangnan University Lab</span>
-        </div>
-        <div class="metric-item">
-          <strong>8–10 Mins</strong>
-          <span>No-Cook Boiling Water Preparation</span>
-        </div>
-        <div class="metric-item">
-          <strong>Halal &amp; FDA</strong>
-          <span>Verified International Food Compliance</span>
-        </div>
+      <button class="slider-arrow slider-prev" id="heroPrev" aria-label="Previous slide">&#10094;</button>
+      <button class="slider-arrow slider-next" id="heroNext" aria-label="Next slide">&#10095;</button>
+
+      <div class="slider-dots" role="tablist" aria-label="Slide pagination">
+        <button class="slider-dot is-active" data-slide="0" aria-label="Slide 1"></button>
+        <button class="slider-dot" data-slide="1" aria-label="Slide 2"></button>
       </div>
     </section>
 
-    <!-- Flagship Products -->
-    <section class="section" id="products">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Flagship Export Collection</div>
-          <h2>Crafted for Calorie-Conscious Everyday Meals</h2>
-          <p>Authentic grain-like texture with zero oily residue and zero cooking hassle. Available in retail packs (1kg–5kg) and wholesale export cartons.</p>
-        </div>
-
-        <div class="product-grid">
-          <!-- Product 1: Black Konjac Rice -->
-          <article class="product-card">
-            <div class="product-media">
-              <img src="./images/black-konjac-rice.jpg" alt="SAVOR KJ Black Konjac Rice 1kg" loading="lazy" />
-              <span class="badge badge-dark">Hero Bestseller</span>
-            </div>
-            <div class="product-body">
-              <div class="product-meta">1kg – 5kg Resealable Pack · Halal &amp; FDA Approved</div>
-              <h3>Black Konjac Dried Rice</h3>
-              <p>
-                Deep purple-black dried konjac grains designed as a smart everyday rice swap. Soft, distinct grain texture that pairs effortlessly with Filipino Adobo, Sinangag garlic fried rice, curry, and chicken soup.
-              </p>
-              <ul class="spec-list">
-                <li><strong>19 kcal</strong> per 100g cooked</li>
-                <li><strong>0 Fat · 0 Sugar</strong> · High Dietary Fiber (3g / 11% DV)</li>
-                <li><strong>No Cook Needed:</strong> Add 1:1+ boiling water, cover 8–10 mins</li>
-              </ul>
-              <div class="product-footer">
-                <span class="store-tag">Official PH Stores: MrKonjac (Shopee) · Healthy Konjac PH (TikTok)</span>
-                <button class="btn btn-sm btn-primary inquire-btn" data-product="Black Konjac Dried Rice (1kg-5kg)">Request Wholesale / Sample</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 2: Shirataki Dried Rice -->
-          <article class="product-card">
-            <div class="product-media">
-              <img src="./images/shirataki-rice.jpg" alt="SAVOR KJ Shirataki Dried Konjac Rice 1kg" loading="lazy" />
-              <span class="badge badge-green">Ultra Low Calorie</span>
-            </div>
-            <div class="product-body">
-              <div class="product-meta">1kg – 5kg Resealable Pack · Halal &amp; FDA Approved</div>
-              <h3>Shirataki Dried Konjac Rice</h3>
-              <p>
-                Classic jasmine-style white konjac grains crafted from konjac flour, water, and rice flour. Familiar look and satisfying bite for guilt-free everyday meals across home kitchens and foodservice.
-              </p>
-              <ul class="spec-list">
-                <li><strong>3 kcal</strong> per 100g cooked</li>
-                <li><strong>0 Fat · 0 Sugar</strong> · High Dietary Fiber (3g / 11% DV)</li>
-                <li><strong>No Cook Needed:</strong> Add 1:1+ boiling water, cover 8–10 mins</li>
-              </ul>
-              <div class="product-footer">
-                <span class="store-tag">Official PH Stores: MrKonjac (Shopee) · Healthy Konjac PH (TikTok)</span>
-                <button class="btn btn-sm btn-primary inquire-btn" data-product="Shirataki Dried Konjac Rice (1kg-5kg)">Request Wholesale / Sample</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 3: Paragis Herbal Tea -->
-          <article class="product-card">
-            <div class="product-media">
-              <img src="./images/paragis-tea.jpg" alt="SAVOR KJ 100% Natural Paragis Herbal Tea 40g" loading="lazy" />
-              <span class="badge badge-gold">100% Pure Botanical</span>
-            </div>
-            <div class="product-body">
-              <div class="product-meta">Net Wt. 40g (2g × 20 Filter Bags) · Caffeine-Free</div>
-              <h3>Paragis Traditional Herbal Tea</h3>
-              <p>
-                100% pure dried <em>Eleusine indica</em> leaves packed in clean, unbleached flat filter sachets. A smooth, caffeine-free relaxing daily wellness brew with zero additives and zero preservatives.
-              </p>
-              <ul class="spec-list">
-                <li><strong>100% Natural</strong> single-ingredient dried Paragis leaves</li>
-                <li><strong>Zero Additives</strong> · Zero Preservatives · Caffeine-Free</li>
-                <li><strong>Easy Brew:</strong> Steep 1 sachet in hot water for 3 minutes</li>
-              </ul>
-              <div class="product-footer">
-                <span class="store-tag">Adults only. Not for children, pregnant or nursing women.</span>
-                <button class="btn btn-sm btn-primary inquire-btn" data-product="Paragis Traditional Herbal Tea (40g)">Request Wholesale / Sample</button>
-              </div>
-            </div>
-          </article>
-        </div>
+    <!-- Company Introduction 50/50 Split Banner -->
+    <section class="company-split" id="about">
+      <div class="split-media">
+        <img src="./images/hero-banner.jpg" alt="SAVOR KJ Black Konjac Rice cooked bowl and export packaging" />
       </div>
-    </section>
-
-    <!-- Farm to Table Origin -->
-    <section class="section section-dark" id="origin">
-      <div class="container">
-        <div class="section-head section-head-light">
-          <div class="eyebrow">Vertically Integrated Supply Chain</div>
-          <h2>Controlled From Seed Genetics to Global Delivery</h2>
-          <p>Backed by Sichuan Yanbian Jinyujian Biotechnology Co., Ltd. and Shenzhen Yuyan Health Technology Co., Ltd., we own every critical link of the konjac value chain.</p>
-        </div>
-
-        <div class="chain-grid">
-          <div class="chain-card">
-            <span class="step-num">01</span>
-            <h3>Seed Breeding &amp; 2,000+ Mu Farms</h3>
-            <p>High-resilience konjac germplasm cultivated across premier highland microclimates in Xishuangbanna, Panzhihua, Baoshan, Funing, Menglian, and Ruili.</p>
+      <div class="split-panel">
+        <div class="split-content">
+          <div class="split-heading">
+            <h2>About SAVOR KJ</h2>
+            <span class="tri-mark" aria-hidden="true"></span>
           </div>
-          <div class="chain-card">
-            <span class="step-num">02</span>
-            <h3>Proprietary Processing Center</h3>
-            <p>Our self-owned Panzhihua manufacturing facility transforms raw tubers into purified konjac glucomannan (KGM) flour and stabilized dried rice grains.</p>
-          </div>
-          <div class="chain-card">
-            <span class="step-num">03</span>
-            <h3>Quality &amp; Cold-Free Shelf Stability</h3>
-            <p>Advanced dehydration removes odor and excess moisture, delivering long room-temperature shelf life, lower international freight cost, and consistent grain bounce.</p>
-          </div>
-          <div class="chain-card">
-            <span class="step-num">04</span>
-            <h3>Global Export &amp; Local Fulfillment</h3>
-            <p>Serving retail consumers and B2B distributors across the Philippines, Southeast Asia, and expanding African &amp; international trade corridors.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Science & Certifications -->
-    <section class="section" id="science">
-      <div class="container science-grid">
-        <div>
-          <div class="eyebrow">Academic R&amp;D &amp; Food Science</div>
-          <h2>Backed by Leading Food Science Institutions</h2>
-          <p class="section-lead">
-            Our konjac formulations are engineered for authentic mouthfeel, dietary fiber retention (Glucomannan KGM), and rigorous international safety compliance.
-          </p>
-          <div class="lab-list">
-            <div class="lab-item">
-              <strong>Jiangnan University Joint Nutrition Innovation Lab</strong>
-              <span>Co-developed with the globally #1-ranked Food Science &amp; Engineering discipline for next-generation konjac nutrition and grain texture.</span>
-            </div>
-            <div class="lab-item">
-              <strong>Yunnan Agricultural University · Konjac Research Institute</strong>
-              <span>Deep agronomic collaboration in disease-resistant konjac breeding, rapid seed propagation, and raw material standardization.</span>
-            </div>
-            <div class="lab-item">
-              <strong>Nanjing Normal University · School of Food Science</strong>
-              <span>Technical support in food processing engineering, quality assurance standards, and hydrocolloid stability.</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="cert-panel">
-          <h3>Export Compliance &amp; Quality Pillars</h3>
-          <div class="cert-cards">
-            <div class="cert-box">
-              <strong>HALAL</strong>
-              <p>Certified compliant for Muslim consumers across Southeast Asia and global Halal markets.</p>
-            </div>
-            <div class="cert-box">
-              <strong>FDA Approved</strong>
-              <p>Registered packaged food compliance supporting major regional e-commerce and modern retail standards.</p>
-            </div>
-            <div class="cert-box">
-              <strong>High Fiber KGM</strong>
-              <p>Rich in natural konjac glucomannan dietary fiber with 0 fat and 0 added sugar.</p>
-            </div>
-            <div class="cert-box">
-              <strong>OEM / ODM Ready</strong>
-              <p>Flexible 1kg–5kg retail pouches, bulk foodservice cartons, and private-label export support.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Global Markets & Partnership -->
-    <section class="section section-tint" id="markets">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Global Partnerships</div>
-          <h2>Built for Distributors, Retailers &amp; Creators</h2>
-          <p>Whether you are scaling healthy pantry staples in Southeast Asia, sourcing bulk konjac for Africa &amp; Middle East trade, or creating authentic food content in the Philippines, we welcome direct collaboration.</p>
-        </div>
-
-        <div class="partner-grid">
-          <div class="partner-card">
-            <h3>Wholesale &amp; Regional Distributors</h3>
-            <p>Direct factory export pricing on Black Konjac Rice, Shirataki Dried Rice, Konjac Noodles, and Herbal Teas with stable year-round capacity.</p>
-          </div>
-          <div class="partner-card">
-            <h3>Supermarkets &amp; Foodservice</h3>
-            <p>Proven supply experience across major modern retail channels with customizable pack sizes, English/local-language compliance labeling, and export documentation.</p>
-          </div>
-          <div class="partner-card">
-            <h3>Philippines TikTok &amp; Shopee Creators</h3>
-            <p>Join our official KOC &amp; affiliate creator program for free product samples, high commission tiers, and long-term brand partnership.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Inquiry Form -->
-    <section class="section" id="inquiry">
-      <div class="container inquiry-grid">
-        <div class="inquiry-copy">
-          <div class="eyebrow">Direct Export Desk</div>
-          <h2>Request Product Samples or Wholesale Quotation</h2>
           <p>
-            Tell us your target market, estimated order volume, or creator channel. Our international trade &amp; partnership team responds within 24 business hours.
+            SAVOR KJ is the global export brand backed by <strong>Shenzhen Yuyan Health Technology Co., Ltd.</strong> and
+            <strong>Sichuan Yanbian Jinyujian Biotechnology Co., Ltd.</strong> From seed breeding across 2,000+ Mu highland
+            plantations to our Panzhihua KGM processing center and joint university labs, we deliver clean-label,
+            room-temperature stable konjac staples and pure herbal teas to Southeast Asia, Africa, and global partners.
           </p>
-          <div class="contact-details">
-            <div><strong>Brand:</strong> SAVOR KJ (Global Export Division)</div>
-            <div><strong>Operating Entity:</strong> Shenzhen Yuyan Health Technology Co., Ltd.</div>
-            <div><strong>Manufacturing Base:</strong> Sichuan Yanbian Jinyujian Biotechnology Co., Ltd. (Panzhihua, China)</div>
-            <div><strong>Active Regional Presence:</strong> Philippines (Shopee: MrKonjac · TikTok Shop: Healthy Konjac PH), Southeast Asia &amp; Africa</div>
+          <a href="#origin" class="btn-pill-outline">Learn More</a>
+
+          <div class="leaf-thumbs">
+            <a href="#products" class="leaf-thumb">
+              <img src="./images/black-konjac-rice.jpg" alt="Black Konjac Rice" loading="lazy" />
+              <span>Black Konjac</span>
+            </a>
+            <a href="#products" class="leaf-thumb">
+              <img src="./images/shirataki-rice.jpg" alt="Shirataki Konjac Rice" loading="lazy" />
+              <span>Shirataki Rice</span>
+            </a>
+            <a href="#products" class="leaf-thumb">
+              <img src="./images/paragis-tea.jpg" alt="Paragis Herbal Tea" loading="lazy" />
+              <span>Herbal Tea</span>
+            </a>
+            <a href="#origin" class="leaf-thumb">
+              <img src="./images/konjac-plantation.jpg" alt="Highland Konjac Plantations" loading="lazy" />
+              <span>2,000+ Mu Farms</span>
+            </a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <form class="inquiry-form" id="inquiryForm">
-          <div class="form-row">
-            <label>
-              Full Name *
-              <input type="text" name="name" required placeholder="e.g. Maria Santos" />
-            </label>
-            <label>
-              Work Email *
-              <input type="email" name="email" required placeholder="name@company.com" />
-            </label>
+    <!-- Konjac Introduction & Farm-to-Table Origin -->
+    <section class="editorial-section" id="origin" data-watermark="ORIGIN">
+      <div class="page-wrap">
+        <div class="origin-grid">
+          <div class="origin-narrative">
+            <div class="sec-head">
+              <h2>Pure Konjac Origin</h2>
+            </div>
+            <p class="indent-copy">
+              True konjac quality begins in the soil. We own and operate over 2,000 Mu of dedicated highland konjac
+              cultivation bases across premier southwest China microclimates—including Xishuangbanna, Panzhihua,
+              Baoshan, Funing, Menglian, and Ruili—ensuring traceable, high-glucomannan (KGM) tubers year-round.
+            </p>
+            <p class="indent-copy">
+              At our proprietary Panzhihua manufacturing facility, fresh tubers are refined into purified KGM flour and
+              stabilized into no-cook dehydrated konjac grains. Advanced dehydration eliminates odor and excess moisture,
+              enabling cold-free international shipping, long ambient shelf life, and authentic grain bounce in 8–10 minutes.
+            </p>
+            <div class="origin-metrics">
+              <div>
+                <strong>2,000+ Mu</strong>
+                <span>Own Cultivation Bases</span>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <span>Seed-to-Export Control</span>
+              </div>
+              <div>
+                <strong>8–10 Mins</strong>
+                <span>Boiling Water Prep</span>
+              </div>
+            </div>
           </div>
-          <div class="form-row">
-            <label>
-              Company / Creator Handle
-              <input type="text" name="company" placeholder="Company name or @tiktokhandle" />
-            </label>
-            <label>
-              Country / Market
-              <input type="text" name="country" placeholder="e.g. Philippines, Malaysia, Kenya" />
-            </label>
+
+          <div class="botanical-stack">
+            <article class="botanical-card">
+              <div class="botanical-info">
+                <span class="botanical-step">01</span>
+                <h3>Seed Breeding &amp; Farms</h3>
+                <h4>HIGHLAND GERMPLASM</h4>
+                <p>Disease-resistant konjac cultivars grown across 6 premier Yunnan &amp; Sichuan highland zones.</p>
+              </div>
+            </article>
+            <article class="botanical-card">
+              <div class="botanical-info">
+                <span class="botanical-step">02</span>
+                <h3>Panzhihua Processing</h3>
+                <h4>KGM REFINING CENTER</h4>
+                <p>Self-owned facility converting raw tubers into purified konjac glucomannan flour and dried grains.</p>
+              </div>
+            </article>
+            <article class="botanical-card">
+              <div class="botanical-info">
+                <span class="botanical-step">03</span>
+                <h3>Cold-Free Stability</h3>
+                <h4>GLOBAL EXPORT READY</h4>
+                <p>Ambient shelf stability cuts international freight costs while preserving crisp grain texture.</p>
+              </div>
+            </article>
           </div>
-          <div class="form-row">
-            <label>
-              Partnership Type
-              <select name="type">
-                <option value="Wholesale / Distributor">Wholesale / Distributor</option>
-                <option value="OEM / Private Label">OEM / Private Label</option>
-                <option value="TikTok / Shopee KOC Sample">TikTok / Shopee KOC Sample</option>
-                <option value="Retail / Foodservice">Retail / Foodservice</option>
-              </select>
-            </label>
-            <label>
-              Interested Product
-              <select name="product" id="productSelect">
-                <option value="All Flagship Products">All Flagship Products</option>
-                <option value="Black Konjac Dried Rice (1kg-5kg)">Black Konjac Dried Rice (1kg-5kg)</option>
-                <option value="Shirataki Dried Konjac Rice (1kg-5kg)">Shirataki Dried Konjac Rice (1kg-5kg)</option>
-                <option value="Paragis Traditional Herbal Tea (40g)">Paragis Traditional Herbal Tea (40g)</option>
-              </select>
-            </label>
+
+          <div class="origin-feature-photo">
+            <img src="./images/konjac-plantation.jpg" alt="SAVOR KJ Highland Konjac Plantation" loading="lazy" />
           </div>
-          <label>
-            Message / Quantity / Delivery Details
-            <textarea name="message" rows="4" placeholder="Share your inquiry, target pack sizes, or sample shipping details..."></textarea>
-          </label>
-          <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Submit Inquiry</button>
-          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Product Series Showcase -->
+    <section class="editorial-section section-products" id="products" data-watermark="PRODUCT">
+      <div class="page-wrap">
+        <div class="sec-head sec-head-row">
+          <div>
+            <h2>Flagship Product Series</h2>
+            <p class="sec-desc">
+              Clean-label, calorie-conscious everyday staples crafted for retail packs (1kg–5kg), modern supermarkets, and B2B wholesale export.
+            </p>
+          </div>
+          <a href="#inquiry" class="btn-royal btn-sm">Request Export Catalog</a>
+        </div>
+
+        <div class="product-series-grid" id="productGrid">
+          <!-- Product 1 -->
+          <article class="series-card" data-keywords="black konjac dried rice hero bestseller 19 kcal fiber halal fda">
+            <div class="series-media">
+              <img src="./images/black-konjac-rice.jpg" alt="SAVOR KJ Black Konjac Dried Rice 1kg" loading="lazy" />
+              <span class="series-tag">Hero Bestseller</span>
+            </div>
+            <div class="series-body">
+              <h3>Black Konjac Dried Rice</h3>
+              <p class="series-meta">1kg – 5kg Resealable Pack · Halal &amp; FDA Approved</p>
+              <p class="series-copy">
+                Deep purple-black dried konjac grains engineered as a smart everyday rice swap. Distinct grain bite that pairs effortlessly with Adobo, Sinangag, curry, and soups.
+              </p>
+              <ul class="series-specs">
+                <li><strong>19 kcal</strong> per 100g cooked</li>
+                <li><strong>0 Fat · 0 Sugar</strong> · 3g Dietary Fiber (11% DV)</li>
+                <li><strong>No Cook:</strong> 1:1+ boiling water, cover 8–10 mins</li>
+              </ul>
+              <div class="series-foot">
+                <span class="store-caption">Official PH Stores: MrKonjac (Shopee) · Healthy Konjac PH (TikTok)</span>
+                <button class="btn-royal btn-full inquire-btn" data-product="Black Konjac Dried Rice (1kg-5kg)">Request Wholesale / Sample</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="series-card" data-keywords="shirataki dried konjac rice white jasmine 3 kcal ultra low calorie halal fda">
+            <div class="series-media">
+              <img src="./images/shirataki-rice.jpg" alt="SAVOR KJ Shirataki Dried Konjac Rice 1kg" loading="lazy" />
+              <span class="series-tag">Ultra Low Calorie</span>
+            </div>
+            <div class="series-body">
+              <h3>Shirataki Dried Konjac Rice</h3>
+              <p class="series-meta">1kg – 5kg Resealable Pack · Halal &amp; FDA Approved</p>
+              <p class="series-copy">
+                Classic jasmine-style white konjac grains crafted from konjac flour, water, and rice flour. Familiar look and satisfying bite for home kitchens and foodservice.
+              </p>
+              <ul class="series-specs">
+                <li><strong>3 kcal</strong> per 100g cooked</li>
+                <li><strong>0 Fat · 0 Sugar</strong> · 3g Dietary Fiber (11% DV)</li>
+                <li><strong>No Cook:</strong> 1:1+ boiling water, cover 8–10 mins</li>
+              </ul>
+              <div class="series-foot">
+                <span class="store-caption">Official PH Stores: MrKonjac (Shopee) · Healthy Konjac PH (TikTok)</span>
+                <button class="btn-royal btn-full inquire-btn" data-product="Shirataki Dried Konjac Rice (1kg-5kg)">Request Wholesale / Sample</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="series-card" data-keywords="paragis traditional herbal tea eleusine indica botanical caffeine free 40g">
+            <div class="series-media">
+              <img src="./images/paragis-tea.jpg" alt="SAVOR KJ 100% Natural Paragis Herbal Tea 40g" loading="lazy" />
+              <span class="series-tag">100% Pure Botanical</span>
+            </div>
+            <div class="series-body">
+              <h3>Paragis Traditional Herbal Tea</h3>
+              <p class="series-meta">Net Wt. 40g (2g × 20 Filter Bags) · Caffeine-Free</p>
+              <p class="series-copy">
+                100% pure dried <em>Eleusine indica</em> leaves in unbleached flat filter sachets. A smooth, relaxing daily wellness brew with zero additives and zero preservatives.
+              </p>
+              <ul class="series-specs">
+                <li><strong>100% Natural</strong> single-ingredient Paragis leaves</li>
+                <li><strong>Zero Additives</strong> · Zero Preservatives · Caffeine-Free</li>
+                <li><strong>Easy Brew:</strong> Steep 1 sachet in hot water for 3 mins</li>
+              </ul>
+              <div class="series-foot">
+                <span class="store-caption">Adults only. Not for children, pregnant or nursing women.</span>
+                <button class="btn-royal btn-full inquire-btn" data-product="Paragis Traditional Herbal Tea (40g)">Request Wholesale / Sample</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic R&D & Quality Pillars (yizkonjac numbered rows style) -->
+    <section class="editorial-section section-science" id="science" data-watermark="SCIENCE">
+      <div class="page-wrap">
+        <div class="culture-grid">
+          <div class="culture-left">
+            <div class="sec-head">
+              <h2>R&amp;D &amp; Quality</h2>
+            </div>
+            <p class="sec-desc">
+              Engineered alongside China's top food science universities for authentic grain texture, high dietary fiber retention (KGM), and strict international export compliance.
+            </p>
+            <div class="compliance-tags">
+              <div class="comp-box">
+                <strong>HALAL</strong>
+                <span>Southeast Asia &amp; global Halal market compliance</span>
+              </div>
+              <div class="comp-box">
+                <strong>FDA Approved</strong>
+                <span>Registered packaged food &amp; modern retail compliance</span>
+              </div>
+              <div class="comp-box">
+                <strong>High Fiber KGM</strong>
+                <span>Natural glucomannan · 0 fat · 0 added sugar</span>
+              </div>
+              <div class="comp-box">
+                <strong>OEM / ODM</strong>
+                <span>1kg–5kg pouches, bulk cartons &amp; private label</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="culture-list">
+            <div class="culture-row">
+              <span class="row-num">01.</span>
+              <div class="row-text">
+                <strong>Jiangnan University Joint Nutrition Innovation Lab</strong>
+                <p>Co-developed with the globally #1-ranked Food Science &amp; Engineering discipline for next-generation konjac nutrition and grain texture.</p>
+              </div>
+            </div>
+            <div class="culture-row">
+              <span class="row-num">02.</span>
+              <div class="row-text">
+                <strong>Yunnan Agricultural University · Konjac Research Institute</strong>
+                <p>Agronomic collaboration in disease-resistant konjac breeding, rapid seed propagation, and raw material standardization.</p>
+              </div>
+            </div>
+            <div class="culture-row">
+              <span class="row-num">03.</span>
+              <div class="row-text">
+                <strong>Nanjing Normal University · School of Food Science</strong>
+                <p>Technical support in food processing engineering, quality assurance standards, and hydrocolloid stability.</p>
+              </div>
+            </div>
+            <div class="culture-row">
+              <span class="row-num">04.</span>
+              <div class="row-text">
+                <strong>Verified International Food Compliance</strong>
+                <p>HALAL certification and FDA registration ready for cross-border e-commerce, regional distributors, and supermarket chains.</p>
+              </div>
+            </div>
+            <div class="culture-row">
+              <span class="row-num">05.</span>
+              <div class="row-text">
+                <strong>Flexible Export &amp; Private-Label Packaging</strong>
+                <p>English and local-language compliant labeling, 1kg–5kg retail pouches, and bulk foodservice cartons with full export documentation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corporate Advantages & Global Partners (yizkonjac indigo leaf cards over plantation photo) -->
+    <section class="editorial-section section-advantages" id="advantages" data-watermark="ADVANTAGE">
+      <div class="page-wrap">
+        <div class="adv-layout">
+          <div class="adv-left">
+            <div class="sec-head">
+              <h2>Core Advantages</h2>
+            </div>
+            <div class="adv-credentials">
+              <div class="cred-group">
+                <h4>Full-Chain Integration</h4>
+                <p>Seed genetics, 2,000+ Mu highland plantations, Panzhihua processing plant, and direct global export under one roof.</p>
+              </div>
+              <div class="cred-group">
+                <h4>Global Channels</h4>
+                <p>Active presence across the Philippines (Shopee: MrKonjac · TikTok Shop: Healthy Konjac PH), Southeast Asia, and Africa.</p>
+              </div>
+              <div class="cred-group">
+                <h4>B2B &amp; KOC Readiness</h4>
+                <p>Factory-direct pricing for distributors and supermarkets, plus free-sample affiliate programs for Philippines TikTok &amp; Shopee creators.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="adv-right">
+            <div class="adv-backdrop">
+              <img src="./images/konjac-plantation.jpg" alt="SAVOR KJ Konjac Cultivation Base" loading="lazy" />
+            </div>
+            <div class="adv-cards-grid">
+              <article class="adv-indigo-card">
+                <span class="adv-num">01</span>
+                <h3>Wholesale &amp; Distributors</h3>
+                <p>Factory-direct export pricing on Black Konjac Rice, Shirataki Rice, and Paragis Herbal Tea with stable year-round capacity.</p>
+                <div class="adv-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M8 18L24 9l16 9v14l-16 9-16-9V18z" />
+                    <path d="M8 18l16 9 16-9M24 27v14" />
+                  </svg>
+                </div>
+              </article>
+
+              <article class="adv-indigo-card">
+                <span class="adv-num">02</span>
+                <h3>Retail &amp; Foodservice</h3>
+                <p>Proven supply across modern retail channels with customizable pack sizes, local-language compliance labeling, and export docs.</p>
+                <div class="adv-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="8" y="14" width="32" height="24" />
+                    <path d="M14 14v-4h20v4M16 24h16M16 30h10" />
+                  </svg>
+                </div>
+              </article>
+
+              <article class="adv-indigo-card">
+                <span class="adv-num">03</span>
+                <h3>TikTok &amp; Shopee KOCs</h3>
+                <p>Join our official Philippines creator program for free product samples, competitive commission tiers, and long-term partnership.</p>
+                <div class="adv-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="24" cy="24" r="15" />
+                    <path d="M20 18l11 6-11 6V18z" />
+                  </svg>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Export Desk & Firestore Inquiry Form -->
+    <section class="editorial-section section-inquiry" id="inquiry" data-watermark="INQUIRY">
+      <div class="page-wrap">
+        <div class="inquiry-layout">
+          <div class="inquiry-info">
+            <div class="sec-head">
+              <h2>Direct Export Desk</h2>
+            </div>
+            <p class="sec-desc">
+              Request product samples, OEM/ODM specifications, or wholesale quotations. Our international trade &amp; partnership team responds within 24 business hours.
+            </p>
+            <div class="entity-card">
+              <div class="entity-row">
+                <span>Brand</span>
+                <strong>SAVOR KJ (Global Export Division)</strong>
+              </div>
+              <div class="entity-row">
+                <span>Operating Entity</span>
+                <strong>Shenzhen Yuyan Health Technology Co., Ltd.</strong>
+              </div>
+              <div class="entity-row">
+                <span>Manufacturing Base</span>
+                <strong>Sichuan Yanbian Jinyujian Biotechnology Co., Ltd. (Panzhihua, China)</strong>
+              </div>
+              <div class="entity-row">
+                <span>Active Presence</span>
+                <strong>Philippines (Shopee: MrKonjac · TikTok Shop: Healthy Konjac PH), Southeast Asia &amp; Africa</strong>
+              </div>
+            </div>
+          </div>
+
+          <form class="inquiry-form" id="inquiryForm">
+            <div class="form-row">
+              <label>
+                Full Name *
+                <input type="text" name="name" required placeholder="e.g. Maria Santos" />
+              </label>
+              <label>
+                Work Email *
+                <input type="email" name="email" required placeholder="name@company.com" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Company / Creator Handle
+                <input type="text" name="company" placeholder="Company name or @tiktokhandle" />
+              </label>
+              <label>
+                Country / Market
+                <input type="text" name="country" placeholder="e.g. Philippines, Malaysia, Kenya" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Partnership Type
+                <select name="type">
+                  <option value="Wholesale / Distributor">Wholesale / Distributor</option>
+                  <option value="OEM / Private Label">OEM / Private Label</option>
+                  <option value="TikTok / Shopee KOC Sample">TikTok / Shopee KOC Sample</option>
+                  <option value="Retail / Foodservice">Retail / Foodservice</option>
+                </select>
+              </label>
+              <label>
+                Interested Product
+                <select name="product" id="productSelect">
+                  <option value="All Flagship Products">All Flagship Products</option>
+                  <option value="Black Konjac Dried Rice (1kg-5kg)">Black Konjac Dried Rice (1kg-5kg)</option>
+                  <option value="Shirataki Dried Konjac Rice (1kg-5kg)">Shirataki Dried Konjac Rice (1kg-5kg)</option>
+                  <option value="Paragis Traditional Herbal Tea (40g)">Paragis Traditional Herbal Tea (40g)</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Message / Quantity / Delivery Details
+              <textarea name="message" rows="4" placeholder="Share your inquiry, target pack sizes, or sample shipping details..."></textarea>
+            </label>
+            <button type="submit" class="btn-royal btn-full" id="submitBtn">Submit Export Inquiry</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Dark Aerial Campus Footer + Olive-Charcoal Legal Bar -->
   <footer class="site-footer">
-    <div class="container footer-wrap">
-      <div>
-        <strong>SAVOR KJ</strong> — Pure Konjac. Defining the New Global Standard of Everyday Wellness Food.
+    <div class="footer-hero" style="background-image: url('./images/biotech-campus.jpg');">
+      <div class="footer-scrim"></div>
+      <div class="page-wrap footer-grid">
+        <div class="footer-brand-col">
+          <div class="brand">
+            <span class="brand-emblem" aria-hidden="true">
+              <span class="emblem-leaf"></span>
+              <span class="emblem-dot"></span>
+            </span>
+            <span class="brand-text">
+              <strong>SAVOR KJ</strong>
+              <small>PURE KONJAC · GLOBAL</small>
+            </span>
+          </div>
+          <div class="footer-callout">24H EXPORT DESK</div>
+          <p class="footer-tagline">Defining the New Global Standard of Everyday Wellness Food.</p>
+        </div>
+
+        <div class="footer-links-col">
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="#about">About Us</a>
+            <a href="#origin">Konjac Origin</a>
+            <a href="#products">Products</a>
+            <a href="#science">R&amp;D &amp; Quality</a>
+            <a href="#advantages">Advantages</a>
+            <a href="#inquiry">Export Inquiry</a>
+          </nav>
+          <div class="footer-meta">
+            <p><span>Operating Entity:</span> Shenzhen Yuyan Health Technology Co., Ltd.</p>
+            <p><span>Manufacturing Base:</span> Sichuan Yanbian Jinyujian Biotechnology Co., Ltd. (Panzhihua, Sichuan, China)</p>
+            <p><span>Official PH Stores:</span> MrKonjac (Shopee) · Healthy Konjac PH (TikTok Shop)</p>
+          </div>
+        </div>
       </div>
-      <div class="footer-note">
-        &copy; 2026 SAVOR KJ · Shenzhen Yuyan Health Technology Co., Ltd. &amp; Sichuan Yanbian Jinyujian Biotechnology Co., Ltd. Food &amp; herbal products are intended for general everyday nutrition and wellness, not for diagnosing, treating, or preventing any disease.
+    </div>
+
+    <div class="footer-bottom">
+      <div class="page-wrap footer-bottom-inner">
+        <span>&copy; 2026 SAVOR KJ · Shenzhen Yuyan Health Technology Co., Ltd. &amp; Sichuan Yanbian Jinyujian Biotechnology Co., Ltd.</span>
+        <span>Food &amp; herbal products are intended for general everyday nutrition and wellness, not for diagnosing, treating, or preventing any disease.</span>
       </div>
     </div>
   </footer>
