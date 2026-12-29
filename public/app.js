@@ -102,7 +102,7 @@
       founderTitle: "Meet the Founder",
       founderQuote: "\"Healthy eating shouldn't feel like a sacrifice. Our vision is to bring China's finest highland konjac—crafted with honest, sulfur-free science—onto everyday dining tables around the world.\"",
       founderRole: "Founder, SAVOR KJ & Shenzhen Yuyan Health Technology Co., Ltd.",
-      founderBio: "Driven by a long-term belief in \"origin rigor + product craft,\" our founder established Shenzhen Yuyan Health Technology Co., Ltd. and the global wellness brand SAVOR KJ. Through a deep strategic partnership with full-chain industry leader Sichuan Yanbian Jinyujian Biotechnology, she bridged Panzhihua's 50,000 m² transparent smart factory with modern consumer needs—launching clean-label dried konjac rice, low-GI instant konjac meals, 0-fat konjac noodles, and pure botanical teas across China, Southeast Asia, and international trade channels.",
+      founderBio: "Driven by a long-term belief in \"origin rigor + product craft,\" our founder established Shenzhen Yuyan Health Technology Co., Ltd. and the global wellness brand SAVOR KJ. Through a deep strategic partnership with full-chain industry leader Sichuan Yanbian Jinyujian Biotechnology, he bridged Panzhihua's 50,000 m² transparent smart factory with modern consumer needs—launching clean-label dried konjac rice, low-GI instant konjac meals, 0-fat konjac noodles, and pure botanical teas across China, Southeast Asia, and international trade channels.",
       fp1Title: "Clean-Label Craft",
       fp1Desc: "Zero fat, zero sugar, sulfur-free formulations built for daily wellness.",
       fp2Title: "Source-to-Table Rigor",
