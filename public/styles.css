@@ -1373,6 +1373,133 @@ a {
 }
 
 /* ===========================
+   Founder's Vision Section
+   =========================== */
+.section-founder {
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.founder-layout {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.founder-photo-frame {
+  position: relative;
+  border-radius: 36px 0 36px 0;
+  overflow: hidden;
+  background: #f4f6f9;
+  box-shadow: 0 22px 48px rgba(26, 53, 83, 0.12);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.founder-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 70%, rgba(26, 53, 83, 0.14) 100%);
+  pointer-events: none;
+}
+
+.founder-photo-frame img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.founder-kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent-blue);
+  margin-bottom: 8px;
+}
+
+.founder-quote {
+  margin: 0 0 18px;
+  padding: 18px 22px;
+  background: #f4f6f9;
+  border-left: 4px solid var(--accent-blue);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--navy-split);
+}
+
+.founder-role {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  letter-spacing: 0.02em;
+}
+
+.founder-bio {
+  margin: 0 0 28px;
+  font-size: 0.97rem;
+  line-height: 1.85;
+  color: var(--ink-muted);
+}
+
+.founder-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.founder-pillar strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-black);
+  margin-bottom: 4px;
+}
+
+.founder-pillar span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 1024px) {
+  .founder-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .founder-photo-frame {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .founder-photo-frame {
+    max-width: 260px;
+    border-radius: 28px 0 28px 0;
+  }
+
+  .founder-quote {
+    font-size: 1rem;
+    padding: 15px 16px;
+  }
+
+  .founder-pillars {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* ===========================
    Export Inquiry Desk
    =========================== */
 .inquiry-layout {
