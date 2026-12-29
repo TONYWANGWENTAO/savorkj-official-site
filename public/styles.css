@@ -909,6 +909,49 @@ a {
   color: var(--ink-muted);
 }
 
+/* OEM / ODM 20+ Product Series Strip */
+.oem-strip {
+  margin-top: 36px;
+  background: var(--navy-split);
+  color: #ffffff;
+  padding: 28px 32px;
+  display: grid;
+  gap: 18px;
+  border-left: 5px solid var(--brand-orange);
+}
+
+.oem-strip-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.oem-strip-head strong {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.oem-strip-head span {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.oem-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.oem-pills span {
+  padding: 7px 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
 /* ===========================
    R&D & Quality Numbered List (.aob2_box)
    =========================== */
