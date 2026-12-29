@@ -1,12 +1,20 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { Firestore, FieldValue } = require("@google-cloud/firestore");
 
 const PORT = Number(process.env.PORT || 8080);
 const HOST = "0.0.0.0";
 const PUBLIC_DIR = path.join(__dirname, "public");
 const DATA_DIR = path.join(__dirname, "data");
 const INQUIRY_FILE = path.join(DATA_DIR, "inquiries.jsonl");
+const FIRESTORE_DATABASE_ID = process.env.FIRESTORE_DATABASE_ID || "savorkj-db";
+const FIRESTORE_COLLECTION = process.env.FIRESTORE_COLLECTION || "inquiries";
+
+const firestore = new Firestore({
+  databaseId: FIRESTORE_DATABASE_ID,
+  ...(process.env.GOOGLE_CLOUD_PROJECT ? { projectId: process.env.GOOGLE_CLOUD_PROJECT } : {}),
+});
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -66,49 +74,81 @@ function serveStatic(reqPath, res) {
   });
 }
 
+function cleanText(value, maxLen) {
+  return String(value || "").trim().slice(0, maxLen);
+}
+
 const server = http.createServer((req, res) => {
   if (req.method === "GET" && req.url === "/api/health") {
-    return sendJson(res, 200, { ok: true, service: "savorkj-official-site", ts: new Date().toISOString() });
+    return sendJson(res, 200, {
+      ok: true,
+      service: "savorkj-official-site",
+      database: FIRESTORE_DATABASE_ID,
+      ts: new Date().toISOString(),
+    });
   }
 
   if (req.method === "POST" && req.url === "/api/inquiries") {
     let raw = "";
+    let tooLarge = false;
     req.on("data", (chunk) => {
       raw += chunk;
-      if (raw.length > 64 * 1024) req.destroy();
+      if (raw.length > 64 * 1024) {
+        tooLarge = true;
+        req.destroy();
+      }
     });
-    req.on("end", () => {
+    req.on("end", async () => {
+      if (tooLarge) return;
+      let body;
       try {
-        const body = JSON.parse(raw || "{}");
-        const name = String(body.name || "").trim();
-        const email = String(body.email || "").trim();
-        const type = String(body.type || "Wholesale / Distributor").trim();
-        const product = String(body.product || "All Products").trim();
-        const message = String(body.message || "").trim();
-        if (!name || !email) {
-          return sendJson(res, 400, { ok: false, error: "Name and email are required." });
+        body = JSON.parse(raw || "{}");
+      } catch (_) {
+        return sendJson(res, 400, { ok: false, error: "Invalid JSON payload." });
+      }
+
+      const name = cleanText(body.name, 200);
+      const email = cleanText(body.email, 320);
+      const company = cleanText(body.company, 200);
+      const country = cleanText(body.country, 100);
+      const type = cleanText(body.type || "Wholesale / Distributor", 100);
+      const product = cleanText(body.product || "All Products", 200);
+      const message = cleanText(body.message, 5000);
+
+      if (!name || !email) {
+        return sendJson(res, 400, { ok: false, error: "Name and email are required." });
+      }
+
+      const record = {
+        id: "INQ-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(),
+        ts: new Date().toISOString(),
+        name,
+        email,
+        company,
+        country,
+        type,
+        product,
+        message,
+      };
+
+      try {
+        await firestore.collection(FIRESTORE_COLLECTION).doc(record.id).set({
+          ...record,
+          createdAt: FieldValue.serverTimestamp(),
+        });
+        return sendJson(res, 200, { ok: true, id: record.id });
+      } catch (err) {
+        console.error("[INQUIRY_FIRESTORE_ERROR]", err && err.message ? err.message : err);
+        if (process.env.K_SERVICE || process.env.FIRESTORE_REQUIRED === "true") {
+          return sendJson(res, 500, { ok: false, error: "Could not save inquiry right now. Please try again." });
         }
-        const record = {
-          id: "INQ-" + Date.now(),
-          ts: new Date().toISOString(),
-          name,
-          email,
-          company: String(body.company || "").trim(),
-          country: String(body.country || "").trim(),
-          type,
-          product,
-          message,
-        };
         try {
           fs.mkdirSync(DATA_DIR, { recursive: true });
           fs.appendFileSync(INQUIRY_FILE, JSON.stringify(record) + "\n", "utf-8");
         } catch (_) {
-          // Read-only filesystem fallback: still log structured record to stdout for Cloud Run logs
           console.log("[INQUIRY]", JSON.stringify(record));
         }
         return sendJson(res, 200, { ok: true, id: record.id });
-      } catch (e) {
-        return sendJson(res, 400, { ok: false, error: "Invalid JSON payload." });
       }
     });
     return;
@@ -123,5 +163,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`SAVOR KJ Official Site running on http://${HOST}:${PORT}`);
+  console.log(`SAVOR KJ Official Site running on http://${HOST}:${PORT} (Firestore DB: ${FIRESTORE_DATABASE_ID})`);
 });

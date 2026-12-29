@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// Assumed Data Model:
+//   Collection inquiries (ID: INQ-<timestamp>-<rand>) -> fields:
+//     id: string (required, immutable, size <= 64)
+//     ts: string (required, immutable, ISO-8601 timestamp, size <= 64)
+//     createdAt: timestamp (required, immutable, server timestamp)
+//     name: string (required, size <= 200)
+//     email: string (required, size <= 320)
+//     company: string (optional, size <= 200)
+//     country: string (optional, size <= 100)
+//     type: string (required, size <= 100)
+//     product: string (required, size <= 200)
+//     message: string (optional, size <= 5000)
+//
+// Access Matrix:
+//   Collection inquiries -> get/list/create/update/delete: server only (Cloud Run backend via @google-cloud/firestore Admin/server SDK; direct client SDK access is completely denied).
+//   All other paths -> denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /inquiries/{inquiryId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
